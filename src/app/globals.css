@@ -3,3 +3,23 @@
 html {
   scroll-behavior: smooth;
 }
+
+@keyframes conf-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.conf-ticker-track {
+  display: flex;
+  width: max-content;
+  gap: 2rem;
+  animation: conf-marquee 24s linear infinite;
+}
+
+.conf-ticker-track:hover {
+  animation-play-state: paused;
+}
