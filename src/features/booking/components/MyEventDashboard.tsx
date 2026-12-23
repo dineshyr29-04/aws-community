@@ -1,0 +1,68 @@
+"use client";
+
+import React from "react";
+import Link from "next/link";
+import { MOCK_CONFIRMED_BOOKING } from "@/shared/db/mock";
+import { FeatureCard } from "@/shared/ui/Card";
+import { CouponCard } from "@/features/coupon";
+
+export function MyEventDashboard() {
+  const booking = MOCK_CONFIRMED_BOOKING;
+
+  return (
+    <div className="mx-auto max-w-4xl py-16 px-4 space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span className="font-mono text-xs uppercase tracking-widest text-[#9aa4b2]">
+            ATTENDEE HUB
+          </span>
+          <h1 className="mt-1 text-3xl font-bold text-white">My Event</h1>
+        </div>
+        <span className="rounded-full border border-emerald-500/40 bg-emerald-500/10 px-3.5 py-1 font-mono text-xs uppercase text-emerald-400">
+          Status: {booking.status}
+        </span>
+      </div>
+
+      <div className="grid gap-6 md:grid-cols-2">
+        <FeatureCard kicker="WELCOME PASS" title={booking.userName}>
+          <p className="text-sm text-[#c9d1d9]">
+            KonfHub sends your official entry ticket by email. Please check your
+            inbox. Venue staff scan the KonfHub QR at check-in.
+          </p>
+          <dl className="mt-4 space-y-2 border-t border-white/10 pt-4 text-xs">
+            <div className="flex justify-between">
+              <dt className="text-[#9aa4b2]">Ticket Type</dt>
+              <dd className="font-medium text-white">{booking.ticketType}</dd>
+            </div>
+            <div className="flex justify-between">
+              <dt className="text-[#9aa4b2]">Verified Amount</dt>
+              <dd className="font-medium text-white">
+                ₹{booking.verifiedAmountInr}
+              </dd>
+            </div>
+            <div className="flex justify-between">
+              <dt className="text-[#9aa4b2]">Booking Ref</dt>
+              <dd className="font-mono text-white">{booking.bookingRef}</dd>
+            </div>
+          </dl>
+        </FeatureCard>
+
+        {/* Cross-feature import ONLY through @/features/coupon index.ts */}
+        <CouponCard bookingId={booking.id} bookingStatus={booking.status} />
+      </div>
+
+      <FeatureCard kicker="LINKEDIN POSTER" title="Share your attendance">
+        <p className="text-sm text-[#c9d1d9]">
+          Generate your fixed 1080×1350 Community Day poster and copyable
+          LinkedIn caption.
+        </p>
+        <Link
+          href="/poster"
+          className="mt-4 inline-flex rounded-full bg-[#ff4d2d] px-5 py-2.5 text-sm font-semibold text-black"
+        >
+          Open Poster Studio
+        </Link>
+      </FeatureCard>
+    </div>
+  );
+}

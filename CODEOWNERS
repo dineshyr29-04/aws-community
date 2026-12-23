@@ -1,0 +1,22 @@
+# Feature-Vertical Code Ownership
+# Replace @handles with your actual GitHub usernames.
+
+# Web Dev Head (Lead, Auth, Booking, KonfHub, DB Migrations, Support)
+/src/features/auth/          @dineshyr29-04
+/src/features/booking/       @dineshyr29-04
+/src/features/support/       @dineshyr29-04
+/src/shared/db/              @dineshyr29-04
+/src/app/api/webhooks/       @dineshyr29-04
+
+# Frontend Specialist (Public Site & Shared UI)
+/src/features/public-site/   @frontend-teammate
+/src/shared/ui/              @frontend-teammate
+
+# Backend Specialist (Food Coupons, Staff Roles & Overview)
+/src/features/coupon/        @backend-teammate
+/src/features/staff/         @backend-teammate
+/src/app/api/coupons/        @backend-teammate
+
+# Third Teammate (LinkedIn Poster, Event Content & QA)
+/src/features/poster/        @third-teammate
+/src/content/                @third-teammate
