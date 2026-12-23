@@ -4,12 +4,21 @@ import React from "react";
 import Link from "next/link";
 import { APP_CONFIG } from "@/shared/config/env";
 import { FeatureCard } from "@/shared/ui/Card";
+import type { AttendeeSession } from "@/shared/auth/session";
 
-export function TicketsPanel() {
+export function TicketsPanel({ session }: { session: AttendeeSession }) {
   return (
-    <div className="mx-auto max-w-2xl py-16 px-4 space-y-6">
+    <div className="mx-auto max-w-2xl space-y-6 px-4 py-16">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/10 bg-[#11151d] px-4 py-3 text-xs">
+        <span className="text-[#c9d1d9]">
+          Signed in as <strong className="text-white">{session.fullName}</strong>{" "}
+          ({session.email})
+        </span>
+        <span className="font-mono text-[#a6ff4d]">{session.campusId}</span>
+      </div>
+
       <FeatureCard
-        kicker="TICKETS · STEP 2"
+        kicker="TICKETS · STUDENT PASS"
         title={`${APP_CONFIG.eventName} — Student Pass`}
       >
         <div className="flex items-baseline justify-between border-b border-white/10 pb-4">
@@ -28,8 +37,8 @@ export function TicketsPanel() {
         </ul>
 
         <p className="mt-4 rounded-lg border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-200">
-          Use the same verified email on KonfHub checkout so your Welcome Pass,
-          snack coupon, and LinkedIn poster unlock automatically.
+          Use <strong>{session.email}</strong> on KonfHub checkout so your
+          Welcome Pass, snack coupon, and LinkedIn poster unlock automatically.
         </p>
 
         <div className="mt-6 flex flex-wrap gap-3">

@@ -10,6 +10,7 @@ export interface MockBookingRecord {
   userId: string;
   userName: string;
   userEmail: string;
+  campusId: string;
   college: string;
   designation: string;
   ticketType: string;
@@ -24,6 +25,7 @@ export const MOCK_CONFIRMED_BOOKING: MockBookingRecord = {
   userId: "usr_mock_001",
   userName: "Dinesh Y.",
   userEmail: "dinesh@example.edu",
+  campusId: "4YU23CS001",
   college: "Yenepoya Institute of Technology",
   designation: "Student Builder",
   ticketType: "Student Pass",

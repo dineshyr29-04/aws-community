@@ -5,12 +5,6 @@ import Link from "next/link";
 import { ArrowUpRight, Calendar, MapPin, Ticket } from "lucide-react";
 import { APP_CONFIG } from "@/shared/config/env";
 import {
-  AGENDA_SESSIONS,
-  FAQS,
-  PARTNERS,
-  SPEAKERS,
-} from "@/content/event";
-import {
   ConferenceAccent,
   ConferenceIconId,
   ConferenceTile,
@@ -31,13 +25,47 @@ const EMBLEM_MATRIX: Array<{
   { id: "bridge", accent: "cobalt", label: "Network" },
 ];
 
+const EXPLORE_PAGES = [
+  {
+    href: "/agenda",
+    kicker: "01 / SCHEDULE",
+    title: "IST Agenda",
+    desc: "Keynotes, hands-on labs, and builder expo timing.",
+    icon: "velocity" as ConferenceIconId,
+    accent: "amber" as ConferenceAccent,
+  },
+  {
+    href: "/speakers",
+    kicker: "02 / SPEAKERS",
+    title: "Speakers & Mentors",
+    desc: "Practicing cloud architects and community builders.",
+    icon: "spark" as ConferenceIconId,
+    accent: "mint" as ConferenceAccent,
+  },
+  {
+    href: "/partners",
+    kicker: "03 / ECOSYSTEM",
+    title: "Partners & Hosts",
+    desc: "Organising group, venue host, and supporters.",
+    icon: "bridge" as ConferenceIconId,
+    accent: "cobalt" as ConferenceAccent,
+  },
+  {
+    href: "/venue",
+    kicker: "04 / LOGISTICS",
+    title: "Venue & FAQ",
+    desc: "Deralakatte campus info, pass perks, and answers.",
+    icon: "aperture" as ConferenceIconId,
+    accent: "vermilion" as ConferenceAccent,
+  },
+];
+
 export function PublicHomePage() {
   const [selectedTile, setSelectedTile] = useState<string>("Keynote");
-  const [openFaq, setOpenFaq] = useState<string | null>(FAQS[0]?.id ?? null);
 
   return (
     <div>
-      {/* 01 / Hero (Deep Ink + Bright Orange Accent + Spacious Icon Matrix) */}
+      {/* Hero */}
       <section className="bg-[#0c0d10] py-20 sm:py-28">
         <div className="mx-auto grid max-w-6xl items-center gap-14 px-6 lg:grid-cols-[1.08fr_0.92fr]">
           <div className="space-y-7">
@@ -162,211 +190,55 @@ export function PublicHomePage() {
         </div>
       </div>
 
-      {/* 02 / Bright Warm Bone Band — IST Agenda */}
-      <section id="agenda" className="bg-[#f4f1ea] py-20 text-[#0c0d10] sm:py-28">
+      {/* Bright Warm Bone Directory of Pages */}
+      <section className="bg-[#f4f1ea] py-20 text-[#0c0d10] sm:py-24">
         <div className="mx-auto max-w-6xl px-6">
-          <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
-            <div>
-              <span className="font-mono text-xs uppercase tracking-widest text-[#0c0d10]/60">
-                02 / AGENDA (IST)
-              </span>
-              <h2
-                className="mt-2 text-3xl font-extrabold tracking-tight sm:text-5xl"
-                style={{ fontFamily: "Syne, sans-serif" }}
-              >
-                One day. Built for shipping.
-              </h2>
-            </div>
-            <p className="max-w-md text-sm leading-relaxed text-[#0c0d10]/70">
-              All session times in IST. Full confirmed speaker schedule will be
-              published prior to event day.
-            </p>
+          <div className="mb-10">
+            <span className="font-mono text-xs uppercase tracking-widest text-[#0c0d10]/60">
+              EXPLORE THE EVENT
+            </span>
+            <h2
+              className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl"
+              style={{ fontFamily: "Syne, sans-serif" }}
+            >
+              Everything in its own space.
+            </h2>
           </div>
 
-          <div className="border-t border-[#0c0d10]/15">
-            {AGENDA_SESSIONS.map((session, i) => (
-              <article
-                key={session.id}
-                className="grid items-center gap-5 border-b border-[#0c0d10]/15 py-6 sm:grid-cols-[120px_48px_1fr_auto]"
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {EXPLORE_PAGES.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="group flex flex-col justify-between rounded-2xl border border-[#0c0d10]/15 bg-white/75 p-6 transition-transform duration-200 hover:-translate-y-1 hover:border-[#0c0d10]"
               >
-                <span className="font-mono text-sm font-semibold text-[#ff4d2d]">
-                  {session.timeIst}
-                </span>
-
-                <ConferenceTile
-                  icon={i === 0 ? "matrix" : i === 1 ? "aperture" : "velocity"}
-                  accent={i === 0 ? "cobalt" : i === 1 ? "vermilion" : "amber"}
-                  size="sm"
-                  interactive
-                />
-
                 <div>
-                  <span className="font-mono text-[11px] uppercase tracking-wider text-[#0c0d10]/55">
-                    {session.type}
-                  </span>
-                  <h3
-                    className="mt-0.5 text-lg font-bold"
-                    style={{ fontFamily: "Syne, sans-serif" }}
-                  >
-                    {session.title}
-                  </h3>
-                  <p className="text-sm text-[#0c0d10]/65">
-                    {session.speaker}
-                  </p>
-                </div>
-
-                <span className="font-mono text-xs text-[#0c0d10]/70">
-                  {session.room}
-                </span>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 03 / Speakers & Partners (Deep Ink Band) */}
-      <section id="speakers" className="bg-[#0c0d10] py-20 text-[#f4f1ea] sm:py-28">
-        <div className="mx-auto max-w-6xl space-y-20 px-6">
-          <div>
-            <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
-              <div>
-                <span className="font-mono text-xs uppercase tracking-widest text-[#f4f1ea]/55">
-                  03 / SPEAKERS
-                </span>
-                <h2
-                  className="mt-2 text-3xl font-extrabold tracking-tight sm:text-5xl"
-                  style={{ fontFamily: "Syne, sans-serif" }}
-                >
-                  Practitioners on stage.
-                </h2>
-              </div>
-            </div>
-
-            <div className="grid gap-6 sm:grid-cols-2">
-              {SPEAKERS.map((spk) => (
-                <article
-                  key={spk.id}
-                  className="rounded-2xl border border-white/15 bg-[#15171d] p-7"
-                >
-                  <div className="mb-5 flex items-center justify-between">
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-[11px] text-[#0c0d10]/55">
+                      {item.kicker}
+                    </span>
                     <ConferenceTile
-                      icon="spark"
-                      accent="mint"
-                      size="md"
+                      icon={item.icon}
+                      accent={item.accent}
+                      size="sm"
                       interactive
                     />
-                    <span className="rounded-full border border-white/15 px-3 py-1 font-mono text-xs text-[#f4f1ea]/70">
-                      {spk.organization}
-                    </span>
                   </div>
                   <h3
-                    className="text-xl font-bold"
+                    className="mt-5 text-xl font-bold"
                     style={{ fontFamily: "Syne, sans-serif" }}
                   >
-                    {spk.name}
+                    {item.title}
                   </h3>
-                  <p className="mt-1 font-mono text-xs text-[#ff4d2d]">
-                    {spk.role}
-                  </p>
-                  <p className="mt-3 text-sm leading-relaxed text-[#f4f1ea]/70">
-                    {spk.bio}
-                  </p>
-                </article>
-              ))}
-            </div>
-          </div>
-
-          {/* Partners */}
-          <div id="partners" className="border-t border-white/10 pt-16">
-            <span className="font-mono text-xs uppercase tracking-widest text-[#f4f1ea]/55">
-              04 / ORGANISERS &amp; PARTNERS
-            </span>
-            <h2
-              className="mt-2 mb-8 text-2xl font-extrabold tracking-tight sm:text-4xl"
-              style={{ fontFamily: "Syne, sans-serif" }}
-            >
-              Built with the campus ecosystem.
-            </h2>
-
-            <div className="grid gap-6 sm:grid-cols-2">
-              {PARTNERS.map((p, idx) => (
-                <div
-                  key={p.id}
-                  className="flex items-center gap-5 rounded-2xl border border-white/15 bg-[#15171d] p-6"
-                >
-                  <ConferenceTile
-                    icon={idx === 0 ? "aperture" : "bridge"}
-                    accent={idx === 0 ? "vermilion" : "cobalt"}
-                    size="md"
-                  />
-                  <div>
-                    <span className="font-mono text-xs uppercase tracking-wider text-[#a6ff4d]">
-                      {p.role}
-                    </span>
-                    <h3 className="mt-1 text-base font-semibold text-[#f4f1ea]">
-                      {p.name}
-                    </h3>
-                  </div>
+                  <p className="mt-2 text-sm text-[#0c0d10]/70">{item.desc}</p>
                 </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
 
-      {/* 05 / Bright Warm Bone Band — Venue & FAQ */}
-      <section id="faq" className="bg-[#f4f1ea] py-20 text-[#0c0d10] sm:py-28">
-        <div className="mx-auto grid max-w-6xl gap-12 px-6 lg:grid-cols-[0.85fr_1.15fr]">
-          <div className="space-y-4">
-            <span className="font-mono text-xs uppercase tracking-widest text-[#0c0d10]/60">
-              05 / VENUE &amp; FAQ
-            </span>
-            <h2
-              className="text-3xl font-extrabold tracking-tight sm:text-5xl"
-              style={{ fontFamily: "Syne, sans-serif" }}
-            >
-              Before you arrive.
-            </h2>
-            <p className="text-sm leading-relaxed text-[#0c0d10]/70">
-              {APP_CONFIG.venue}. Lunch is self-arranged; snack kit and goodie
-              kit are included with your Student Pass.
-            </p>
-            <div className="pt-2">
-              <Link
-                href="/tickets"
-                className="inline-flex items-center gap-2 rounded-full bg-[#0c0d10] px-6 py-3 text-sm font-semibold text-[#f4f1ea]"
-              >
-                <Ticket className="h-4 w-4 text-[#ff4d2d]" />
-                <span>Book Student Pass</span>
+                <span className="mt-6 inline-flex items-center gap-1 font-mono text-xs font-semibold text-[#ff4d2d]">
+                  <span>Open page</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </span>
               </Link>
-            </div>
-          </div>
-
-          <div className="divide-y divide-[#0c0d10]/15 border-y border-[#0c0d10]/15">
-            {FAQS.map((item) => {
-              const isOpen = openFaq === item.id;
-              return (
-                <div key={item.id}>
-                  <button
-                    type="button"
-                    aria-expanded={isOpen}
-                    onClick={() => setOpenFaq(isOpen ? null : item.id)}
-                    className="flex w-full items-center justify-between gap-4 py-5 text-left text-base font-bold text-[#0c0d10]"
-                    style={{ fontFamily: "Syne, sans-serif" }}
-                  >
-                    <span>{item.question}</span>
-                    <span className="font-mono text-lg text-[#ff4d2d]">
-                      {isOpen ? "−" : "+"}
-                    </span>
-                  </button>
-                  {isOpen && (
-                    <p className="pb-5 text-sm leading-relaxed text-[#0c0d10]/75">
-                      {item.answer}
-                    </p>
-                  )}
-                </div>
-              );
-            })}
+            ))}
           </div>
         </div>
       </section>
@@ -385,14 +257,17 @@ export function PublicHomePage() {
           </div>
 
           <div className="flex flex-wrap gap-6">
-            <Link href="/tickets" className="hover:text-[#f4f1ea]">
-              Tickets
+            <Link href="/agenda" className="hover:text-[#f4f1ea]">
+              Agenda
             </Link>
-            <Link href="/my-event" className="hover:text-[#f4f1ea]">
-              My Event
+            <Link href="/speakers" className="hover:text-[#f4f1ea]">
+              Speakers
             </Link>
-            <Link href="/poster" className="hover:text-[#f4f1ea]">
-              Poster Studio
+            <Link href="/partners" className="hover:text-[#f4f1ea]">
+              Partners
+            </Link>
+            <Link href="/venue" className="hover:text-[#f4f1ea]">
+              Venue &amp; FAQ
             </Link>
             <Link href="/privacy" className="hover:text-[#f4f1ea]">
               Privacy

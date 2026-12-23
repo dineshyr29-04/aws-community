@@ -1,10 +1,11 @@
 -- Supabase Postgres Starter Schema for AWS SCD Mangaluru
--- Owner: Web Dev Head (only Lead merges DB migrations)
+-- Owner: Dinesh (Web Dev Head)
 
 create table if not exists public.attendee_profiles (
   id uuid primary key default gen_random_uuid(),
   email text unique not null,
   full_name text not null,
+  campus_id text unique not null,
   college text,
   designation text default 'Student',
   created_at timestamptz not null default now()
