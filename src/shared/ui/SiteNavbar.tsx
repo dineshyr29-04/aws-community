@@ -7,11 +7,11 @@ import { APP_CONFIG } from "@/shared/config/env";
 import { ConferenceTile } from "@/features/public-site/components/ConferenceIcons";
 
 const LINKS = [
-  { href: "/agenda", label: "Agenda" },
-  { href: "/speakers", label: "Speakers" },
-  { href: "/partners", label: "Partners" },
-  { href: "/venue", label: "Venue & FAQ" },
+  { href: "/#agenda", label: "Agenda" },
+  { href: "/#speakers", label: "Speakers" },
+  { href: "/#faq", label: "Venue & FAQ" },
   { href: "/my-event", label: "My Event" },
+  { href: "/coupons", label: "Food Coupon" },
   { href: "/poster", label: "Poster" },
 ];
 
