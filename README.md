@@ -104,9 +104,8 @@ The starter Supabase Postgres schema lives in [`src/shared/db/schema.sql`](src/s
 - **Feature isolation:** Keep changes inside the relevant `src/features/<feature>/` folder. Import across features **only** through `@/features/<feature>` (`index.ts`).
 - **Pull requests:** Do not push directly to `main`. Create a feature branch and open a Pull Request into `main`.
 - **Database migrations:** Do not commit `.env` files or apply unreviewed schema changes — request migrations before updating `schema.sql`.
-- **CI Workflows:**
-  - **Frontend CI** (`.github/workflows/frontend-ci.yml`) — Runs TypeScript checks, `public/` safety checks, and production build on frontend changes.
-  - **Backend CI** (`.github/workflows/backend-ci.yml`) — Runs `.env` leak checks, DB schema checks, TypeScript checks, and production build on backend/API/auth changes.
+- **CI Workflow:**
+  - **CI** (`.github/workflows/ci.yml`) — Runs on every PR and push to `main`: `.env` leak checks, `public/` safety checks, DB schema check, TypeScript check (`tsc --noEmit`), and Next.js production build.
 
 ### Local Verification
 
