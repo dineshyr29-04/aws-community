@@ -1,0 +1,82 @@
+name: Frontend CI
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "src/features/public-site/**"
+      - "src/features/poster/**"
+      - "src/shared/ui/**"
+      - "src/content/**"
+      - "public/**"
+      - "src/app/globals.css"
+      - "src/app/layout.tsx"
+      - "src/app/page.tsx"
+      - "src/app/poster/**"
+      - "src/app/privacy/**"
+      - "src/app/refund-policy/**"
+      - "package.json"
+      - "package-lock.json"
+      - "tsconfig.json"
+      - "postcss.config.mjs"
+      - "next.config.mjs"
+      - ".github/workflows/frontend-ci.yml"
+  push:
+    branches: [main]
+    paths:
+      - "src/features/public-site/**"
+      - "src/features/poster/**"
+      - "src/shared/ui/**"
+      - "src/content/**"
+      - "public/**"
+      - "src/app/globals.css"
+      - "src/app/layout.tsx"
+      - "src/app/page.tsx"
+      - "src/app/poster/**"
+      - "src/app/privacy/**"
+      - "src/app/refund-policy/**"
+      - "package.json"
+      - "package-lock.json"
+      - "tsconfig.json"
+      - "postcss.config.mjs"
+      - "next.config.mjs"
+      - ".github/workflows/frontend-ci.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: frontend-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  frontend-check:
+    name: Frontend Typecheck & Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript check
+        run: npx tsc --noEmit
+
+      - name: Check no unescaped inline script secrets in public assets
+        run: |
+          if find public -maxdepth 2 -name ".env*" | grep -q .; then
+            echo "ERROR: .env file found inside public/"
+            exit 1
+          fi
+
+      - name: Next.js production build
+        run: npm run build
+        env:
+          NEXT_PUBLIC_USE_MOCK_BOOKING: "true"
